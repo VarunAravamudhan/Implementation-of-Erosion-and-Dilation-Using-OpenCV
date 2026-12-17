@@ -48,15 +48,77 @@ The program performs the following operations:
 **Register No:** 212224240178
 
 ## PROGRAM
+~~~
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt
 
-The program is implemented using Python and OpenCV in Jupyter Notebook.
+# Create Original Image
+image = np.zeros((400, 600), dtype=np.uint8)
+cv2.putText(image, 'OPENCV', (100, 220), cv2.FONT_HERSHEY_SIMPLEX, 2, 255, 5)
 
-The following morphological operations are implemented:
+plt.figure(figsize=(8, 5))
+plt.imshow(image, cmap='gray')
+plt.title('Original Image')
+plt.axis('off')
+plt.show()
 
-1. Image Erosion
-2. Image Dilation
+# Structuring Element
+kernel = np.ones((5, 5), np.uint8)
+print("Structuring Element:")
+print(kernel)
 
-A blank image is created using NumPy, and text is inserted using OpenCV. A 5 × 5 structuring element is used to perform the morphological operations.
+# Erosion
+erosion = cv2.erode(image, kernel, iterations=1)
+
+plt.figure(figsize=(12, 5))
+plt.subplot(1, 2, 1)
+plt.imshow(image, cmap='gray')
+plt.title('Original Image')
+plt.axis('off')
+
+plt.subplot(1, 2, 2)
+plt.imshow(erosion, cmap='gray')
+plt.title('Eroded Image')
+plt.axis('off')
+plt.show()
+
+# Dilation
+dilation = cv2.dilate(image, kernel, iterations=1)
+
+plt.figure(figsize=(12, 5))
+plt.subplot(1, 2, 1)
+plt.imshow(image, cmap='gray')
+plt.title('Original Image')
+plt.axis('off')
+
+plt.subplot(1, 2, 2)
+plt.imshow(dilation, cmap='gray')
+plt.title('Dilated Image')
+plt.axis('off')
+plt.show()
+
+# Comparison of Original, Erosion, and Dilation
+plt.figure(figsize=(15, 5))
+plt.subplot(1, 3, 1)
+plt.imshow(image, cmap='gray')
+plt.title('Original Image')
+plt.axis('off')
+
+plt.subplot(1, 3, 2)
+plt.imshow(erosion, cmap='gray')
+plt.title('Erosion')
+plt.axis('off')
+
+plt.subplot(1, 3, 3)
+plt.imshow(dilation, cmap='gray')
+plt.title('Dilation')
+plt.axis('off')
+
+plt.tight_layout()
+plt.show()
+~~~
+
 
 ## OUTPUT
 
